@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Development of Social Engineering Ontology</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    :root{
+      --primary:#ff4fd8;
+      --secondary:#2a1247;
+      --card:#35175c;
+      --light:#f3dcff;
+      --border:rgba(255,255,255,0.08);
+    }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:linear-gradient(135deg,#12061f,#2d1155,#4b167f);
+      color:white;
+      overflow-x:hidden;
+    }
+
+    /* NAVBAR */
+
+    nav{
+      position:fixed;
+      width:100%;
+      top:0;
+      z-index:1000;
+      background:rgba(18,6,31,0.92);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid var(--border);
+    }
+
+    .nav-container{
+      width:90%;
+      margin:auto;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:18px 0;
+    }
+
+    .logo{
+      color:var(--primary);
+      font-weight:800;
+      font-size:1.2rem;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:30px;
+    }
+
+    .nav-links a{
+      color:white;
+      text-decoration:none;
+      transition:0.3s;
+      font-size:0.95rem;
+    }
+
+    .nav-links a:hover{
+      color:var(--primary);
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:120px 20px 60px;
+      background:
+      linear-gradient(rgba(20,0,40,0.75), rgba(0,0,0,0.8)),
+      url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1600&auto=format&fit=crop');
+
+      background-size:cover;
+      background-position:center;
+    }
+
+    .hero-content{
+      max-width:950px;
+    }
+
+    .hero h1{
+      font-size:4rem;
+      margin-bottom:25px;
+      line-height:1.1;
+    }
+
+    .hero span{
+      color:var(--primary);
+    }
+
+    .hero p{
+      color:#f2dfff;
+      line-height:1.8;
+      font-size:1.2rem;
+      margin-bottom:40px;
+    }
+
+    .btn-group{
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:15px 30px;
+      border-radius:12px;
+      text-decoration:none;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    .primary-btn{
+      background:var(--primary);
+      color:black;
+    }
+
+    .secondary-btn{
+      border:1px solid var(--primary);
+      color:var(--primary);
+    }
+
+    .btn:hover{
+      transform:translateY(-4px);
+    }
+
+    /* GENERAL */
+
+    section{
+      width:90%;
+      margin:auto;
+      padding:100px 0;
+    }
+
+    .section-title{
+      font-size:2.7rem;
+      color:var(--primary);
+      margin-bottom:20px;
+    }
+
+    .section-subtitle{
+      color:#f3dcff;
+      max-width:900px;
+      line-height:1.8;
+      margin-bottom:50px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:25px;
+    }
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:20px;
+      padding:30px;
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-5px);
+      border-color:var(--primary);
+    }
+
+    .card h3{
+      color:var(--primary);
+      margin-bottom:15px;
+    }
+
+    .card p{
+      line-height:1.7;
+      color:#f3dcff;
+    }
+
+    /* TIMELINE */
+
+    .timeline{
+      position:relative;
+      margin-top:60px;
+    }
+
+    .timeline::before{
+      content:'';
+      position:absolute;
+      width:4px;
+      background:var(--primary);
+      top:0;
+      bottom:0;
+      left:50%;
+      transform:translateX(-50%);
+    }
+
+    .timeline-item{
+      width:50%;
+      padding:20px 40px;
+      position:relative;
+    }
+
+    .timeline-item:nth-child(odd){
+      left:0;
+      text-align:right;
+    }
+
+    .timeline-item:nth-child(even){
+      left:50%;
+    }
+
+    .timeline-content{
+      background:var(--card);
+      padding:30px;
+      border-radius:20px;
+      border:1px solid var(--border);
+    }
+
+    .timeline-content h3{
+      color:var(--primary);
+      margin-bottom:15px;
+    }
+
+    .timeline-content p{
+      line-height:1.7;
+      color:#f3dcff;
+    }
+
+    .resource-buttons{
+      margin-top:20px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+    }
+
+    .resource-buttons button{
+      padding:10px 18px;
+      border:none;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:600;
+      background:var(--primary);
+      color:black;
+      transition:0.3s;
+    }
+
+    .resource-buttons button:hover{
+      transform:scale(1.05);
+    }
+
+    /* TEAM */
+
+    .team-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:30px;
+    }
+
+    .team-card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:20px;
+      padding:35px;
+    }
+
+    .team-card h3{
+      color:var(--primary);
+      margin-bottom:15px;
+    }
+
+    .team-card p{
+      margin-bottom:10px;
+      color:#f3dcff;
+    }
+
+    /* FOOTER */
+
+    footer{
+      background:#140322;
+      text-align:center;
+      padding:40px 20px;
+      border-top:1px solid var(--border);
+    }
+
+    footer p{
+      color:#f3dcff;
+    }
+
+    /* MOBILE */
+
+    @media(max-width:900px){
+
+      .hero h1{
+        font-size:2.7rem;
+      }
+
+      .timeline::before{
+        left:20px;
+      }
+
+      .timeline-item{
+        width:100%;
+        padding-left:60px;
+        padding-right:0;
+        margin-bottom:30px;
+      }
+
+      .timeline-item:nth-child(odd),
+      .timeline-item:nth-child(even){
+        left:0;
+        text-align:left;
+      }
+
+      .nav-links{
+        display:none;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav>
+
+    <div class="nav-container">
+
+      <div class="logo">
+        SE Ontology Research
+      </div>
+
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#summary">Project Summary</a>
+        <a href="#journey">Research Journey</a>
+        <a href="#ontology">Ontology</a>
+        <a href="#team">Team</a>
+      </div>
+
+    </div>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero" id="home">
+
+    <div class="hero-content">
+
+      <h1>
+        Development of
+        <span>Social Engineering Ontology</span>
+      </h1>
+
+      <p>
+        A formal knowledge representation of social engineering attacks
+        in corporate cybersecurity environments.
+      </p>
+
+      <div class="btn-group">
+
+        <a href="#journey" class="btn primary-btn">
+          Research Journey
+        </a>
+
+        <a href="#summary" class="btn secondary-btn">
+          Project Summary
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PROJECT SUMMARY -->
+
+  <section id="summary">
+
+    <h2 class="section-title">
+      Project Summary
+    </h2>
+
+    <p class="section-subtitle">
+
+      This research focuses on the development of a formal ontology
+      for corporate social engineering attacks using METHONTOLOGY
+      and Protégé. The ontology models attacker profiles,
+      psychological manipulation techniques, AI-augmented attacks,
+      victim vulnerabilities, mitigation strategies and organisational
+      context within cybersecurity environments.
+
+    </p>
+
+    <div class="grid">
+
+      <div class="card">
+
+        <h3>Research Problem</h3>
+
+        <p>
+          Existing ontology models do not sufficiently represent
+          corporate social engineering attacks, AI-driven threats
+          and mitigation strategies.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <h3>Methodology</h3>
+
+        <p>
+          The ontology is developed using METHONTOLOGY
+          and implemented in Protégé using OWL and
+          HermiT reasoning.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <h3>Research Goals</h3>
+
+        <p>
+          Develop a machine-readable ontology capable of
+          supporting structured representation and analysis
+          of social engineering threats.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <h3>Research Domains</h3>
+
+        <p>
+          Cybersecurity, Ontology Engineering,
+          Knowledge Representation, Social Engineering,
+          Artificial Intelligence and Threat Analysis.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- RESEARCH JOURNEY -->
+
+  <section id="journey">
+
+    <h2 class="section-title">
+      Research Journey
+    </h2>
+
+    <p class="section-subtitle">
+
+      The honours research project is organised across four
+      academic terms documenting the progression of the
+      ontology from literature review to implementation,
+      evaluation and final dissertation completion.
+
+    </p>
+
+    <div class="timeline">
+
+      <!-- TERM 1 -->
+
+      <div class="timeline-item">
+
+        <div class="timeline-content">
+
+          <h3>Term 1</h3>
+
+          <p>
+            Literature review, research problem definition,
+            gap analysis and methodology selection.
+          </p>
+
+          <div class="resource-buttons">
+
+            <a href="files/term1-report.pdf" download>
+              <button>Report</button>
+            </a>
+
+            <a href="files/term1-slides.pptx" download>
+              <button>Slides</button>
+            </a>
+
+            <a href="files/term1-presentation.mp4" download>
+              <button>Presentation</button>
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- TERM 2 -->
+
+      <div class="timeline-item">
+
+        <div class="timeline-content">
+
+          <h3>Term 2</h3>
+
+          <p>
+            Ontology specification, competency questions,
+            concept map creation and Protégé implementation.
+          </p>
+
+          <div class="resource-buttons">
+
+            <a href="files/term2-report.pdf" download>
+              <button>Report</button>
+            </a>
+
+            <a href="files/term2-slides.pptx" download>
+              <button>Slides</button>
+            </a>
+
+            <a href="files/term2-presentation.mp4" download>
+              <button>Presentation</button>
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- TERM 3 -->
+
+      <div class="timeline-item">
+
+        <div class="timeline-content">
+
+          <h3>Term 3</h3>
+
+          <p>
+            Ontology population, evaluation using competency
+            questions, reasoning validation and refinement.
+          </p>
+
+          <div class="resource-buttons">
+
+            <a href="files/term3-report.pdf" download>
+              <button>Report</button>
+            </a>
+
+            <a href="files/term3-slides.pptx" download>
+              <button>Slides</button>
+            </a>
+
+            <a href="files/term3-presentation.mp4" download>
+              <button>Presentation</button>
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- TERM 4 -->
+
+      <div class="timeline-item">
+
+        <div class="timeline-content">
+
+          <h3>Term 4</h3>
+
+          <p>
+            Final dissertation completion, ontology refinement,
+            evaluation results and publication preparation.
+          </p>
+
+          <div class="resource-buttons">
+
+            <a href="files/term4-report.pdf" download>
+              <button>Report</button>
+            </a>
+
+            <a href="files/term4-slides.pptx" download>
+              <button>Slides</button>
+            </a>
+
+            <a href="files/term4-presentation.mp4" download>
+              <button>Presentation</button>
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ONTOLOGY -->
+
+  <section id="ontology">
+
+    <h2 class="section-title">
+      Ontology Development
+    </h2>
+
+    <p class="section-subtitle">
+
+      The ontology captures structured relationships between
+      social engineering attack techniques, attacker profiles,
+      victim vulnerabilities, mitigation strategies and
+      corporate organisational contexts.
+
+    </p>
+
+    <div class="grid">
+
+      <div class="card">
+
+        <h3>Core Classes</h3>
+
+        <p>
+          SocialEngineeringAttack, Attacker, Victim,
+          Vulnerability, MitigationStrategy and
+          OrganisationalContext.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <h3>AI-Augmented Threats</h3>
+
+        <p>
+          Deepfake attacks, automated phishing,
+          LLM-generated scams and AI impersonation attacks.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <h3>Object Properties</h3>
+
+        <p>
+          usesAttackTechnique, exploitsVulnerability,
+          mitigatedBy, deliveredThrough and
+          hasConsequence.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <h3>Tools & Technologies</h3>
+
+        <p>
+          Protégé 5.5, OWL, HermiT Reasoner,
+          METHONTOLOGY and Cybersecurity Ontologies.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- TEAM -->
+
+  <section id="team">
+
+    <h2 class="section-title">
+      Research Team
+    </h2>
+
+    <p class="section-subtitle">
+
+      For collaboration, academic discussions or ontology-related
+      enquiries please feel free to contact the research team.
+
+    </p>
+
+    <div class="team-grid">
+
+    <!-- STUDENT -->
+
+    <div class="team-card">
+
+      <img 
+        src="images/desire.png" 
+        alt="Bokaba Keitumetse Desire"
+        class="team-image"
+      >
+
+      <h3>Bokaba Keitumetse Desire</h3>
+
+      <p>
+        Honours in Computer Science Student
+      </p>
+
+      <p>
+        Email: 4341266@myuwc.ac.za
+      </p>
+
+    </div>
+
+    <!-- SUPERVISOR -->
+
+    <div class="team-card">
+
+      <img 
+        src="images/louise.png" 
+        alt="Louise Leenen"
+        class="team-image"
+      >
+
+      <h3>Louise Leenen</h3>
+
+      <p>
+        Supervisor
+      </p>
+
+      <p>
+        Email: lleenen@uwc.ac.za
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
